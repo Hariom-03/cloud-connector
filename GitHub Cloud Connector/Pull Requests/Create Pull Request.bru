@@ -1,0 +1,34 @@
+meta {
+  name: Create Pull Request
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/repos/:owner/:repo/pulls
+  body: json
+  auth: inherit
+}
+
+params:path {
+  owner: octocat
+  repo: Hello-World
+}
+
+headers {
+  X-GitHub-Token: {{githubToken}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "title": "Amazing new feature",
+      "body": "Please pull these awesome changes in!",
+      "head": "feature-branch",
+      "base": "main"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

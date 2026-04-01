@@ -1,0 +1,254 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-4a5b-9c8d-7e6f5a4b3c2d",
+		"name": "GitHub Cloud Connector",
+		"description": "API collection for the GitHub Cloud Connector project. This allows you to interact with GitHub resources like repositories, issues, and commits.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Get Authenticated User",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-GitHub-Token",
+								"value": "{{githubToken}}",
+								"description": "Optional if set in .env, otherwise required.",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/user",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"user"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Repositories",
+			"item": [
+				{
+					"name": "List User Repositories",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-GitHub-Token",
+								"value": "{{githubToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/repos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"repos"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Issues",
+			"item": [
+				{
+					"name": "List Repository Issues",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-GitHub-Token",
+								"value": "{{githubToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/repos/:owner/:repo/issues",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"repos",
+								":owner",
+								":repo",
+								"issues"
+							],
+							"variable": [
+								{
+									"key": "owner",
+									"value": "octocat"
+								},
+								{
+									"key": "repo",
+									"value": "Hello-World"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Repository Issue",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-GitHub-Token",
+								"value": "{{githubToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Found a bug\",\n    \"body\": \"I'm having a problem with this.\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/repos/:owner/:repo/issues",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"repos",
+								":owner",
+								":repo",
+								"issues"
+							],
+							"variable": [
+								{
+									"key": "owner",
+									"value": "octocat"
+								},
+								{
+									"key": "repo",
+									"value": "Hello-World"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Commits",
+			"item": [
+				{
+					"name": "List Repository Commits",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-GitHub-Token",
+								"value": "{{githubToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/repos/:owner/:repo/commits",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"repos",
+								":owner",
+								":repo",
+								"commits"
+							],
+							"variable": [
+								{
+									"key": "owner",
+									"value": "octocat"
+								},
+								{
+									"key": "repo",
+									"value": "Hello-World"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Pull Requests",
+			"item": [
+				{
+					"name": "Create Pull Request",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-GitHub-Token",
+								"value": "{{githubToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Amazing new feature\",\n    \"body\": \"Please pull these awesome changes in!\",\n    \"head\": \"feature-branch\",\n    \"base\": \"main\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/repos/:owner/:repo/pulls",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"repos",
+								":owner",
+								":repo",
+								"pulls"
+							],
+							"variable": [
+								{
+									"key": "owner",
+									"value": "octocat"
+								},
+								{
+									"key": "repo",
+									"value": "Hello-World"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8000"
+		},
+		{
+			"key": "githubToken",
+			"value": "YOUR_GITHUB_TOKEN_HERE"
+		}
+	]
+}

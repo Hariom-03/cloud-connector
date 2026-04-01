@@ -1,0 +1,24 @@
+meta {
+  name: List Repository Commits
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/repos/:owner/:repo/commits
+  body: none
+  auth: inherit
+}
+
+params:path {
+  owner: octocat
+  repo: Hello-World
+}
+
+headers {
+  X-GitHub-Token: {{githubToken}}
+}
+
+settings {
+  encodeUrl: true
+}

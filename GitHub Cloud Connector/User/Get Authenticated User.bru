@@ -1,0 +1,19 @@
+meta {
+  name: Get Authenticated User
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/user
+  body: none
+  auth: inherit
+}
+
+headers {
+  X-GitHub-Token: {{githubToken}}
+}
+
+settings {
+  encodeUrl: true
+}
